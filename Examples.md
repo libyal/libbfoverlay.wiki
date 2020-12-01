@@ -4,7 +4,7 @@
 
 ## Test data
 
-Test file: ntfs_4096_with_2_vss.vhd created with https://github.com/dfirlabs/vss-specimens
+Test file: ntfs_4096_with_2_vss.vhd was created with https://github.com/dfirlabs/vss-specimens
 
 ```
 # The volume offset is sector 128 x 512 bytes per sector = 65536 bytes
