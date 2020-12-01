@@ -1,3 +1,8 @@
+* Correcting truncated Windows live images
+* [Recovering deleted VSS snapshots](https://github.com/libyal/libbfoverlay/wiki/Examples#recovering-deleted-vss-snapshots)
+
+# Correcting truncated Windows live images
+
 # Recovering deleted VSS snapshots
 
 [vss_carver](https://github.com/mnrkbys/vss_carver) can recreate VSS catalog and stores of deleted VSS snapshots. However [libvshadow](https://github.com/libyal/libvshadow) has no built-in functionality to overlay the recreated VSS catalog and stores on the original image.
