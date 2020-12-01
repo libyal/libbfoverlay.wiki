@@ -1,6 +1,6 @@
 # Recovering deleted VSS snapshots
 
-[vss_carver](https://github.com/mnrkbys/vss_carver) can recreate VSS catalog and stores of deleted VSS snapshots. However [libvshadow](https://github.com/libyal/libvshadow) has no built in functionality to overlay the recreated VSS catalog and stores on the original image. Making a "patched" version of the image can be space and time consuming. bfoverlaymount (with the help of libbfoverlay) allows to create a virtual "patched" version of the image.
+[vss_carver](https://github.com/mnrkbys/vss_carver) can recreate VSS catalog and stores of deleted VSS snapshots. However [libvshadow](https://github.com/libyal/libvshadow) has no built-in functionality to overlay the recreated VSS catalog and stores on the original image. Making a "patched" version of the image can be space and time consuming. bfoverlaymount (with the help of libbfoverlay) allows to create a virtual "patched" version of the image.
 
 ## Test data
 
