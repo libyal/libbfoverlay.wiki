@@ -61,7 +61,7 @@ layer: offset=133103104 size=512 file="truncated_volume.raw" file_offset=0
 
 The 3584 bytes between the end of the truncated image (offset 133099520) and the start of the backup NTFS volume header (offset 133103104) will be emulated by the first layer as 0-byte values.
 
-The third layer alternatively can be describes with an offset relative to the end of the first layer namely:
+The third layer alternatively can be described using an offset relative to the end of the first layer namely:
 ```
 layer: offset=-512 size=512 file="truncated_volume.raw" file_offset=0
 ```
