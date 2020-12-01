@@ -57,9 +57,14 @@ layer: offset=133103104 size=512 file="truncated_volume.raw" file_offset=0
 
 * The first layer describes the full volume, which is 133103616 bytes in size. Since it does not specify a file it will be filled with 0-byte values.
 * The second layer describes the truncated volume image
-* The third layer describes the NTFS volume header in the truncated volume image that is mapped to the offset of the last sector of the volume where the backup NTFS volume header typically resides (`volume size - sector size`).
+* The third layer describes the NTFS volume header in the truncated volume image that is mapped to the offset of the last sector of the volume where the backup NTFS volume header typically resides (`volume size - sector size`). 
 
 The 3584 bytes between the end of the truncated image (offset 133099520) and the start of the backup NTFS volume header (offset 133103104) will be emulated by the first layer as 0-byte values.
+
+The third layer alternatively can be describes with an offset relative to the end of the first layer namely:
+```
+layer: offset=-512 size=512 file="truncated_volume.raw" file_offset=0
+```
 
 ### Expose a virtual full volume image
 
