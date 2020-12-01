@@ -5,7 +5,7 @@
 
 Some imaging tools omit the last cluster block when they are used to create an image of a live volume on Windows. This means the image is technically truncated (cut short). In the case of a volume with NTFS this means that the backup volume header is missing from the image. Tooling that requires the volume to be complete like [libvshadow](https://github.com/libyal/libvshadow) will fail when attempting to open such a corrupted image.
 
-bfoverlaymount (with the help of libbfoverlay) allows to create a virtual corrected version of the image.
+bfoverlaymount (with the help of libbfoverlay) allows to create a virtual full version of the image.
 
 ## Test data
 
