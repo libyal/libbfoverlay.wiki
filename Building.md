@@ -33,6 +33,7 @@ libbfoverlay-<version>
 ```
 
 ## Git
+
 **Note that the git repository holds the development version of the source code.**
 
 **If you are not developing it is recommended that you download a source distribution package instead.**
@@ -58,12 +59,21 @@ cd libbfoverlay/
 The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
 
 ### Debian/Ubuntu
+
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
 sudo apt install git autoconf automake autopoint libtool pkg-config
 ```
 
+### Fedora
+
+On Fedora based Linux distributions install the following packages:
+```
+sudo dnf install git autoconf automake gettext-devel libtool pkg-config
+```
+
 ### macOS
+
 On macOS the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
@@ -71,6 +81,7 @@ sudo port install git autoconf automake gettext libtool pkgconfig
 ```
 
 ### Microsoft Visual Studio
+
 Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'll need to use the Windows PowerShell scripts instead:
 ```
 git clone https://github.com/libyal/libbfoverlay.git
@@ -85,6 +96,11 @@ Before you build the libbfoverlay source code using the GNU Compiler Collection 
 
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
 * On a macOS system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
+
+If you want to be able to use bfoverlaymount, make sure that:
+
+* on a Linux system you have libfuse-dev (Debian-based) or fuse-devel (RedHat-based) installed.
+* on a macOS system, you have OSXFuse (http://osxfuse.github.com/) installed.
 
 To build the libbfoverlay source code change into the source directory and run the following commands:
 ```
@@ -127,7 +143,7 @@ To make a static library add --enable-shared=no to configure, .e.g:
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
 
 * glibc
-
+* fuse (optional, can be disabled by --with-libfuse=no)
 
 To make static executables add --enable-static-executables=yes to configure, .e.g:
 ```
@@ -148,7 +164,8 @@ If you want to use Cygwin to build libbfoverlay make sure to have the following 
 * automake
 * binutils
 * gcc-core
-* gettext
+* gcc-g++
+* gettext-devel
 * libiconv
 * libtool
 * make
@@ -160,6 +177,7 @@ libbfoverlay/.libs/cygbfoverlay-0.dll
 ```
 And the following executables:
 ```
+bfoverlaytools/.libs/bfoverlaymount.exe
 ```
 
 
@@ -231,55 +249,13 @@ libbfoverlay/.libs/libbfoverlay-1.dll
 
 And the following executables:
 ```
+bfoverlaytools/.libs/bfoverlaymount.exe
 ```
 
 
 To install libbfoverlay and tools in the MinGW build tree use:
 ```
 sudo make install
-```
-
-## Using MSYS-MinGW
-MSYS-MinGW provides means to run configure on Windows.
-
-### Installing MSYS-MinGW
-Download mingw-get from http://www.mingw.org/ 
-
-Install mingw-get, you'll only need the command line interface.
-
-More information can be found [here](http://www.mingw.org/wiki/InstallationHOWTOforMinGW).
-
-Start a command prompt and change into the MinGW binaries directory:
-```
-cmd.exe
-cd C:\mingw\bin\
-```
-
-To install the required MinGW and MSYS packages run:
-```
-mingw-get install binutils mingw-runtime w32api libgmp libmpc libiconv pthreads gettext libz gcc-core mingw32-make msys
-```
-
-### Building with MSYS-MinGW
-Start the MSYS shell:
-```
-C:\MinGW\msys\1.0\msys.bat
-```
-
-Make sure the MinGW directory is mounted, otherwise run the following command to mount:
-```
-mkdir /mingw
-mount C:\\MinGW /mingw
-```
-
-**Note: make sure to use the the double \\ and that /mingw has no trailing /**
-
-To build use:
-```
-tar xfv libbfoverlay-experimental-<version>.tar.gz
-cd libbfoverlay-<version>/
-CPPFLAGS=-DWINVER=0x0501 ./configure --prefix=/mingw
-make
 ```
 
 ## Using the DLL
@@ -312,6 +288,9 @@ Also see the section: Microsoft Visual Studio 2010 express and 64-bit compilatio
 Note that if you want to build libbfoverlay from source checked out of git with Visual Studio make sure the autotools are able to make a distribution package of libbfoverlay before trying to build it.
 You can create distribution package by running: "make dist".
 
+If you want to be able to use bfoverlaymount you'll need Dokan library see the corresponding section below.
+Otherwise ignore or remove the dokan_dll and bfoverlaymount Visual Studio project files.
+
 
 ## Verbose and debug output
 To troubleshoot issues or for low-level format analysis libbfoverlay supports verbose and debug output.
@@ -326,6 +305,10 @@ Add the following definitions:
 #define HAVE_VERBOSE_OUTPUT     1
 #define HAVE_DEBUG_OUTPUT       1
 ```
+
+## Dokan library
+Get the Dokan from: http://dokan-dev.github.io and install the library and
+driver.
 
 ## Building
 Open the file:
@@ -415,19 +398,22 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 # Using Debian package tools (DEB)
 
 To build libbfoverlay using the Debian package tools make sure you have the following packages installed:
+
 ```
-sudo apt install build-essential debhelper fakeroot autotools-dev 
+sudo apt install autotools-dev build-essential debhelper dh-autoreconf dh-python fakeroot pkg-config libfuse-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
 
 To build the Debian packages change into the source directory and run:
+
 ```
 cp -rf dpkg debian
 dpkg-buildpackage -rfakeroot
 ```
 
 This will create the following files in the parent directory:
+
 ```
 libbfoverlay_<version>-1_<arch>.deb
 libbfoverlay-dev_<version>-1_<arch>.deb
@@ -446,6 +432,7 @@ dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream ta
 ```
 
 This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+
 ```
 ../libbfoverlay-<version>.orig.tar.gz
 ```
@@ -453,7 +440,7 @@ This means dpkg-buildpackage cannot find the source distribution package. Make s
 # Using RedHat package tools (RPM)
 To build libbfoverlay using the RedHat package tools make sure you have the following packages installed:
 ```
-dnf install rpm-build 
+dnf install rpm-build fuse-devel
 ```
 
 To build:
