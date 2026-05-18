@@ -17,19 +17,53 @@ Or directly packaged with different package managers:
 
 # Getting the source
 ## Source distribution package
+
 To retrieve the source distribution package go to the [downloads](https://github.com/libyal/libbfoverlay/releases) page and download the file named:
+
 ```
 libbfoverlay-experimental-<version>.tar.gz
 ```
 
 To extract the source distribution package run:
+
 ```
 tar xfv libbfoverlay-experimental-<version>.tar.gz
 ```
 
 This will create the source directory:
+
 ```
 libbfoverlay-<version>
+```
+
+### Verification
+
+The source distribution package can be verified with the corresponding .asc file:
+
+```
+gpg --verify libbfoverlay-experimental-<version>.tar.gz.asc libbfoverlay-experimental-<version>.tar.gz
+```
+
+Where the corresponding public key can be found on [keyserver.ubuntu.com](http://keyserver.ubuntu.com:11371/pks/lookup?fingerprint=on&op=index&search=0x0ED9020DA90D3F6E70BD3945D9625E5D7AD0177E)
+
+A successful verification will look similar to:
+
+```
+gpg: Signature made Sun 01 Jan 2017 09:28:04 AM CET using RSA key ID 7AD0177E
+gpg: lookup_hashtable failed: eof
+gpg: Good signature from "Joachim Metz <joachim.metz@gmail.com>"
+gpg: lookup_hashtable failed: eof
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 0ED9 020D A90D 3F6E 70BD  3945 D962 5E5D 7AD0 177E
+```
+
+An unsuccessful verification will look similar to:
+
+```
+gpg: Signature made Sun 01 Jan 2017 09:28:04 AM CET using RSA key ID 7AD0177E
+gpg: lookup_hashtable failed: eof
+gpg: BAD signature from "Joachim Metz <joachim.metz@gmail.com>"
 ```
 
 ## Git
@@ -381,15 +415,15 @@ Configuration Properties -> General -> Platform Toolset
 
 Into "Windows7.1SDK" or equivalent.
 
-### msvscpp-convert script
+### msvscpp_convert script
 
 If you've Python installed on your Visual Studio build machine you can try
-running [msvscpp-convert](https://github.com/libyal/vstools/wiki/msvscpp-convert-script)
+running [msvscpp_convert](https://github.com/libyal/vstools/wiki/msvscpp-convert-script)
 to convert the Visual Studio 2008 solution files to 2010 format and add the x64
 settings for you with the option `--extend-with-x64`.
 
 ```
-msvscpp-convert.py --extend-with-x64 --output-format 2010 msvscpp\libbfoverlay.sln
+msvscpp_convert.py --extend-with-x64 --output-format 2010 msvscpp\libbfoverlay.sln
 ```
 
 This will create a subdirectory named vs2010 which contains the Visual Studio
@@ -400,7 +434,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 To build libbfoverlay using the Debian package tools make sure you have the following packages installed:
 
 ```
-sudo apt install autotools-dev build-essential debhelper dh-autoreconf dh-python fakeroot pkg-config libfuse-dev
+sudo apt install autotools-dev build-essential debhelper dh-autoreconf dh-python fakeroot libfuse-dev pkg-config
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
